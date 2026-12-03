@@ -111,18 +111,25 @@ export default defineConfig({
         {
           tag: "script",
           attrs: {
-            async: true,
-            src: "https://plausible.mehalter.com/js/pa-xb_-Rd2uWvmUJ1Ceqa3Gn.js",
+            defer: true,
+            src: "https://swetrix.org/swetrix.js",
           },
         },
         {
           tag: "script",
-          content:
-            "window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}}; plausible.init()",
+          content: `document.addEventListener('DOMContentLoaded', function() {
+  swetrix.init('qb6PJhRrwNkF', {
+    apiURL: 'https://analytics.mehalter.com/backend/v1/log',
+  })
+  swetrix.trackViews()
+})`,
         },
       ],
       logo: {
         src: "./src/assets/astronvim.svg",
+      },
+      components: {
+        Footer: "./src/components/AnalyticsFooter.astro",
       },
       plugins: [
         starlightDocSearch({
